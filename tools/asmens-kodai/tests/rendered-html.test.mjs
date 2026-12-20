@@ -60,7 +60,7 @@ test("document head links the shared dago base", async () => {
 
   assert.match(html, /<title>Asmens kodai \/\/ dago<\/title>/);
   assert.match(html, /dago\.lt\/assets\/styles\/reset\.css/);
-  assert.match(html, /dago\.lt\/assets\/styles\/dago\.css\?v=20260901/);
+  assert.match(html, /dago\.lt\/assets\/styles\/dago\.css\?v=20261220/);
   assert.match(html, /dago\.lt\/assets\/img\/dago-icon\.png/);
   assert.match(html, /Lietuviško asmens kodo generatorius ir validatorius/);
   assert.match(html, /"codeRepository": "https:\/\/github\.com\/debesyla\/dago-irankiai\/tree\/main\/tools\/asmens-kodai"/);
@@ -94,5 +94,6 @@ test("keeps the shared dago base separate from project styles", async () => {
   assert.match(component, /setCopyStatus\(\{ area, message: "Nukopijuota", target \}\)/);
   assert.doesNotMatch(projectCss, /\.generator-copy-status\s*\{/);
   assert.doesNotMatch(projectCss, /body\s*\{|--theme\s*:|--black\s*:/);
+  assert.doesNotMatch(projectCss, /::placeholder|hsl\(var\(--black\) \/ 0\.6\)/);
   await access(new URL("../public/og.png", import.meta.url));
 });

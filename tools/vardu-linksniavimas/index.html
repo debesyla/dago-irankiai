@@ -26,7 +26,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="https://dago.lt/assets/img/dago-icon.png">
     <link rel="apple-touch-icon" href="https://dago.lt/assets/img/dago-icon.png">
     <link rel="stylesheet" href="https://dago.lt/assets/styles/reset.css?v=20260808">
-    <link rel="stylesheet" href="https://dago.lt/assets/styles/dago.css?v=20260901">
+    <link rel="stylesheet" href="https://dago.lt/assets/styles/dago.css?v=20261220">
     <title>Vardų linksniavimas – šauksmininkas kreipiniams // dago</title>
     <style>
         .skip-link {
@@ -97,7 +97,6 @@
         }
 
         .csv-upload legend {
-            font-weight: 700;
             padding: 0 0.5rem 0 0;
         }
 
@@ -112,27 +111,15 @@
 
         .csv-options select,
         .result-controls select {
-            background: hsl(var(--black) / 0.6);
-            border: 1px solid hsl(var(--theme) / 0.55);
-            color: inherit;
             max-width: 100%;
             padding: 0.45rem 0.55rem;
         }
 
         textarea {
-            background: hsl(var(--black) / 0.6);
-            border: 1px solid hsl(var(--theme) / 0.55);
-            color: inherit;
             display: block;
             min-height: 13rem;
-            padding: 0.75rem;
             resize: vertical;
             width: 100%;
-        }
-
-        textarea::placeholder {
-            color: hsl(var(--theme) / 0.45);
-            opacity: 1;
         }
 
         .form-actions,
@@ -154,11 +141,6 @@
             margin-top: 1rem;
         }
 
-        .example-list {
-            margin: 0;
-            padding: 0.8rem 0.85rem 0.8rem 2.4rem;
-        }
-
         .examples-section {
             margin-top: clamp(3.5rem, 9vw, 6rem);
         }
@@ -169,7 +151,6 @@
 
         .examples-section pre {
             font-size: 0.78rem;
-            overflow: auto;
         }
 
         .example-actions {
@@ -177,21 +158,19 @@
             display: flex;
             flex-wrap: wrap;
             justify-content: space-between;
-            padding: 0.8rem 0.85rem;
+            margin-bottom: 0.85rem;
         }
 
         .example-actions p {
             font-size: 0.8rem;
-            margin: 0;
             opacity: 0.7;
         }
 
         .copy-status {
             font-size: 0.8rem;
-            margin: 0;
+            margin-top: 0;
             min-height: 1.5em;
             opacity: 0.7;
-            padding: 0 0.85rem 0.5rem;
         }
 
         .results {
@@ -244,10 +223,7 @@
             opacity: 0.7;
         }
 
-        .result-input {
-            background: hsl(var(--black) / 0.6);
-            border: 1px solid hsl(var(--theme) / 0.55);
-            color: inherit;
+        .results .result-input {
             min-width: 10rem;
             padding: 0.45rem 0.55rem;
             width: 100%;
@@ -271,13 +247,11 @@
 
         .filter-status {
             font-size: 0.8rem;
-            margin: 0;
             opacity: 0.7;
         }
 
         .result-action-status {
             font-size: 0.8rem;
-            margin: 0;
             min-height: 1.5em;
             opacity: 0.7;
         }
@@ -294,11 +268,6 @@
 
         .guidance-grid details {
             margin-top: 0;
-        }
-
-        .guidance-grid details > :not(summary) {
-            margin: 0;
-            padding: 0.8rem 0.85rem;
         }
 
         .guidance-grid code {
@@ -438,7 +407,7 @@
 
         <details>
             <summary>Pavyzdys, kaip rašyti</summary>
-            <ul class="example-list">
+            <ul>
                 <li>Jonas</li>
                 <li>Jurgis</li>
                 <li>Danielius</li>

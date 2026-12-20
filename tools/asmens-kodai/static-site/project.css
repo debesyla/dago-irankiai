@@ -144,10 +144,6 @@
 }
 
 .personal-code-input {
-  border: 1px solid hsl(var(--theme) / 0.55);
-  background: hsl(var(--black) / 0.6);
-  color: inherit;
-  padding: 0.65rem 0.75rem;
   width: 100%;
   font-size: clamp(1.25rem, 6vw, 1.75rem);
   letter-spacing: 0.06em;
@@ -180,7 +176,7 @@
 
 .copy-status {
   min-height: 1.5em;
-  margin: -0.35rem 0 0;
+  margin-top: -0.35rem;
   font-size: 0.8rem;
   opacity: 0.7;
 }
@@ -239,16 +235,12 @@ details pre {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.75rem 1rem;
-  padding: 0.8rem 0.85rem;
+  margin-bottom: 0.85rem;
 }
 
 .example-actions p {
   font-size: 0.8rem;
   opacity: 0.7;
-}
-
-.example-copy-status {
-  padding: 0 0.85rem 0.5rem;
 }
 
 .contact-section {

@@ -222,7 +222,7 @@ export function PersonalCodeTool({ initialCode }: { initialCode: string }) {
             <button className="text-button" type="button" onClick={() => copy(llmPrompt, "example")}>Kopijuoti promptą</button>
           </div>
           <pre><code>{llmPrompt}</code></pre>
-          <p className="copy-status example-copy-status" role="status" aria-live="polite">{copyStatus?.area === "example" ? copyStatus.message : ""}</p>
+          <p className="copy-status" role="status" aria-live="polite">{copyStatus?.area === "example" ? copyStatus.message : ""}</p>
         </details>
         <details>
           <summary>JavaScript</summary>

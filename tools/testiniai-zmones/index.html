@@ -15,7 +15,7 @@
   <link rel="canonical" href="https://dago.lt/irankiai/testiniai-zmones/">
   <link rel="icon" href="https://dago.lt/assets/img/dago-icon.png">
   <link rel="stylesheet" href="https://dago.lt/assets/styles/reset.css?v=20260808">
-  <link rel="stylesheet" href="https://dago.lt/assets/styles/dago.css?v=20260901">
+  <link rel="stylesheet" href="https://dago.lt/assets/styles/dago.css?v=20261220">
   <title>Testiniai žmonės – fiktyvių duomenų generatorius // dago</title>
   <style>
     .tool-page { width: min(100%, 75ch); }
@@ -35,16 +35,15 @@
     .person dt, .person dd { padding: .5rem 0; border-bottom: 1px solid hsl(var(--theme) / .12); }
     .person dt { opacity: .65; }
     .person dd { margin: 0; overflow-wrap: anywhere; }
-    .copy-value { background: none; border: 0; border-radius: 0; box-shadow: none; color: inherit; cursor: copy; display: block; font: inherit; line-height: inherit; padding: 0; position: relative; text-align: left; width: 100%; }
+    .copy-value { background: none; box-shadow: none; cursor: copy; display: block; padding: 0; position: relative; text-align: left; width: 100%; }
     .value-text { overflow-wrap: anywhere; }
     .copy-value:hover { background: hsl(var(--theme) / .12); }
     .copy-feedback:not(:empty) { background: hsl(var(--black)); border: 1px solid currentColor; font-size: .7rem; padding: .2rem .4rem; position: absolute; right: 0; bottom: 100%; white-space: nowrap; }
     .person > details { margin-top: 1.5rem; }
-    .details-content { padding: .85rem; }
     .extra-group + .extra-group { margin-top: 1.5rem; }
     .extra-group .note { margin-top: .5rem; }
     .guide { margin-top: clamp(3.5rem, 9vw, 6rem); }
-    pre { overflow-x: auto; font-size: .78rem; }
+    pre { font-size: .78rem; }
     .status { margin-top: .75rem; }
     .status:empty { display: none; }
     .contact-section { border-top: 1px solid hsl(var(--theme) / .35); margin-top: clamp(3.5rem, 9vw, 6rem); padding: 1.5rem 0 3rem; }
@@ -76,7 +75,7 @@
           <dl id="person-fields"></dl>
           <details>
             <summary>Papildomi duomenys</summary>
-            <div class="details-content">
+            <div>
               <div class="extra-group"><h3>Paskyra</h3><dl id="account-fields"></dl></div>
               <div class="extra-group"><h3>Asmeniniai duomenys</h3><dl id="personal-fields"></dl></div>
               <div class="extra-group"><h3>Vieta ir automobilis</h3><dl id="location-fields"></dl><p class="note">Koordinatės nurodo miestą.</p></div>
@@ -85,7 +84,7 @@
           </details>
           <details>
             <summary>JSON</summary>
-            <div class="details-content">
+            <div>
               <div class="actions">
                 <button id="copy" class="text-button" type="button">Kopijuoti JSON</button>
                 <button id="download" class="text-button" type="button">Atsisiųsti JSON</button>
@@ -100,7 +99,7 @@
     <div class="guide">
       <details>
         <summary>Apie duomenis</summary>
-        <div class="details-content">
+        <div>
           <p>Asmens kodas atitinka gimimo datą, lytį ir kontrolinį skaitmenį. Telefonas atitinka Lietuvos mobiliojo numerio formatą. El. paštas naudoja example.com.</p>
           <p>Adresai ir pašto kodai parenkami kartu iš <a href="https://github.com/debesyla/dago-irankiai/blob/main/tools/testiniai-zmones/ADDRESS-SOURCES.md">7 viešų įstaigų adresų</a>. Jie gali kartotis.</p>
           <p>Sugeneruoti kodai ir telefonai gali sutapti su tikrais. Jie skirti testams, ne tapatybei ar ryšiui patvirtinti.</p>
@@ -108,7 +107,7 @@
       </details>
       <details>
         <summary>LLM ir programoms</summary>
-        <div class="details-content">
+        <div>
           <p><a href="person.v3.json">JSON pavyzdys</a> · <a href="llms.txt">Instrukcijos LLM</a> · <a href="src/generator.v3.mjs">Generatorius</a></p>
           <p><a href="https://github.com/debesyla/dago-irankiai/tree/main/tools/testiniai-zmones">Kodas: GitHub</a> · GPL-2.0+</p>
           <h3>Pasiimti JSON</h3>
