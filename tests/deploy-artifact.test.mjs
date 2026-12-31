@@ -60,6 +60,41 @@ test("index page's share card is deployed", async () => {
   }
 });
 
+test("404 page is deployed and works at any depth", async () => {
+  const html = await readFile(path.join(deployDir, "404.html"), "utf8");
+  assert.match(html, /<title>Tokio puslapio nėra \/\/ įrankiai \/\/ dago<\/title>/);
+  assert.match(html, /<meta name="robots" content="noindex" \/>/);
+
+  // Apache serves this one file for /irankiai/nera and /irankiai/a/b/nera
+  // alike, so a relative reference would break on most missing addresses.
+  const references = extractReferences(html);
+  for (const reference of references) {
+    assert.match(reference, /^(?:https:\/\/|\/(?!\/))/, `404.html: ${reference} must not be relative`);
+  }
+
+  const local = references.filter((reference) => reference.startsWith(BASE_PATH));
+  assert.ok(local.includes(BASE_PATH), "404.html links the index page");
+  assert.ok(tools.some((tool) => local.includes(tool.urlPath)), "404.html links a tool");
+  for (const reference of local) {
+    let file = path.join(deployDir, reference.slice(BASE_PATH.length).split(/[?#]/)[0]);
+    if (reference.endsWith("/")) file = path.join(file, "index.html");
+    assert.ok(await exists(file), `404.html: ${reference} resolves to a deployed file`);
+  }
+});
+
+test(".htaccess serves the 404 page for the site and every tool", async () => {
+  const htaccess = await readFile(path.join(deployDir, ".htaccess"), "utf8");
+  // Inside <IfModule> it would silently vanish when the module is missing.
+  const unconditional = htaccess.replace(/^\s*<IfModule\b[\s\S]*?^\s*<\/IfModule>/gim, "");
+  // A path, not a URL: Apache answers a URL with a redirect, losing the 404.
+  assert.match(unconditional, new RegExp(`^ErrorDocument 404 ${BASE_PATH}404\\.html$`, "m"));
+
+  for (const tool of tools) {
+    const own = await readFile(path.join(deployDir, tool.slug, ".htaccess"), "utf8");
+    assert.doesNotMatch(own, /^\s*ErrorDocument\s+404\b/im, `${tool.slug} must not override the shared 404 page`);
+  }
+});
+
 for (const tool of tools) {
   test(`${tool.slug}: build output is complete`, async () => {
     const dir = path.join(deployDir, tool.slug);

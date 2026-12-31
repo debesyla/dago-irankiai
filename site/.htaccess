@@ -10,6 +10,11 @@ AddDefaultCharset utf-8
 # host's default type map is not guaranteed to know .mjs.
 AddType text/javascript .mjs
 
+# Interneto bobutė instead of the host's own error page, for this directory and
+# every tool below it. A path, not a full URL: a URL would redirect and turn
+# the 404 into a 200.
+ErrorDocument 404 /irankiai/404.html
+
 <IfModule mod_headers.c>
   # HTML always revalidates so a fresh deploy reaches returning visitors.
   <FilesMatch "\.html$">
